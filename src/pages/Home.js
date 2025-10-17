@@ -1,5 +1,6 @@
 import React from "react";
 import ChatWidget from "../components/ChatWidget";
+import "./Home.css";
 
 function Home() {
   return (
@@ -9,7 +10,10 @@ function Home() {
         This chatbot helps students, faculty, and staff get quick answers about 
         courses, exams, timetables, and campus information.
       </p>
-      <ChatWidget />
+
+      <div className="chat-widget-container">
+        <ChatWidget />
+      </div>
     </div>
   );
 }

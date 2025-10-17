@@ -5,20 +5,23 @@ import "./ChatWidget.css";
 function ChatWidget() {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const sendMessage = async () => {
-    if (!input.trim()) return;
+  const handleSendMessage = async (e) => {
+    e.preventDefault();
+    if (!input.trim() || isLoading) return;
 
-    // Add user message
     const userMsg = { sender: "user", text: input };
     setMessages((prev) => [...prev, userMsg]);
-
-    // Call backend API via service
-    const res = await sendMessageToBot(input);
-    const botMsg = { sender: "bot", text: res.reply };
-    setMessages((prev) => [...prev, botMsg]);
-
     setInput("");
+    setIsLoading(true);
+
+    const res = await sendMessageToBot(input);
+    const botMsg = { sender: "bot", text: res.answer };
+    
+    // This line is now fixed. It only adds the new bot message.
+    setMessages((prev) => [...prev, botMsg]);
+    setIsLoading(false);
   };
 
   return (
@@ -30,16 +33,24 @@ function ChatWidget() {
             <span>{msg.text}</span>
           </div>
         ))}
+        {isLoading && (
+          <div className="chat-message bot">
+            <span>Typing...</span>
+          </div>
+        )}
       </div>
-      <div className="chat-input">
+      <form className="chat-input" onSubmit={handleSendMessage}>
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Type your question..."
+          disabled={isLoading}
         />
-        <button onClick={sendMessage}>Send</button>
-      </div>
+        <button type="submit" disabled={isLoading}>
+          Send
+        </button>
+      </form>
     </div>
   );
 }

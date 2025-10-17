@@ -5,6 +5,8 @@
   background: #0d6efd;
   padding: 12px 24px;
   color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
 .logo {
@@ -15,15 +17,54 @@
 .nav-links {
   list-style: none;
   display: flex;
-  gap: 18px;
+  gap: 12px;
+  align-items: center;
 }
 
 .nav-links a {
   color: white;
   text-decoration: none;
   font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  position: relative;
+  transition: all 0.3s ease;
 }
 
-.nav-links a:hover {
-  text-decoration: underline;
+/* Normal links hover effect with underline animation */
+.nav-links a:not(.btn)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:not(.btn):hover::after {
+  width: 100%;
+}
+
+/* Style Login and Sign Up as buttons with hover scale effect */
+.nav-links a.btn {
+  background: white;
+  color: #0d6efd;
+  font-weight: 600;
+  border: 1px solid white;
+  transition: all 0.3s ease;
+}
+
+.nav-links a.btn:hover {
+  background: #0056b3;
+  color: white;
+  border: 1px solid #0056b3;
+  transform: scale(1.05); /* slight zoom on hover */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Optional: smooth color transition on navbar links hover */
+.nav-links a {
+  transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
 }
